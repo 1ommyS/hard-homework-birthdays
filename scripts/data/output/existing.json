@@ -1,1 +1,56 @@
-{}
+{
+    "files": [
+        "part1.txt",
+        "part2.txt"
+    ],
+    "totalRequestsCount": 256,
+    "responceSizeInBytes": {
+        "average": 206,
+        "max": 3318,
+        "p95": 341
+    },
+    "resources": [
+        {
+            "resource": "/downloads/product_1",
+            "totalRequestCount": 145
+        },
+        {
+            "resource": "/downloads/product_2",
+            "totalRequestCount": 111
+        }
+    ],
+    "responseCodes": [
+        {
+            "code": 304,
+            "totalResponsesCount": 139
+        },
+        {
+            "code": 404,
+            "totalResponsesCount": 103
+        },
+        {
+            "code": 200,
+            "totalResponsesCount": 14
+        }
+    ],
+    "requestPerDate": [
+        {
+            "date": "2015-05-01",
+            "weekday": "Friday",
+            "totalRequestCount": 1,
+            "totalRequestPercentage": 0.0
+        },
+        {
+            "date": "2015-05-17",
+            "weekday": "Sunday",
+            "totalRequestCount": 255,
+            "totalRequestPercentage": 0.0
+        }
+    ],
+    "uniqueProtocols": [
+        "HTTP/1.1",
+        "HTTP/2.1",
+        "HTTP/1.0",
+        "grpc"
+    ]
+}

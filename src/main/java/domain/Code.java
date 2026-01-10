@@ -1,22 +1,23 @@
 package domain;
 
-public enum HttpStatus {
+public enum Code {
     OK(200, "OK"),
-    NOT_FOUND(404, "Not Found"),
-    INTERNAL_SERVER_ERROR(500, "Internal Server Error"),
-    UNKNOWN(0, "Unknown");
+    NOT_FOUND(404, "Not found"),
+    NOT_MODIFIED(304, "Not modified"),
+    ACCESS_DENIED(403, "Access denied"),
+    PARTIAL_CONTENT(206, "Partial Content");
 
     private final int code;
-    private final String description;
+    private final String s;
 
-    HttpStatus(int code, String description) {
+    Code(int code, String s) {
         this.code = code;
-        this.description = description;
+        this.s = s;
     }
 
-    public static String getDescriptionByCode(int code) {
-        for (HttpStatus status : values()) {
-            if (status.code == code) return status.description;
+    public static String getCodeName(int code) {
+        for (Code status : values()) {
+            if (status.code == code) return status.s;
         }
         return "Unknown Code";
     }

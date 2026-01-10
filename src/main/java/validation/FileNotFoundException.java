@@ -1,7 +1,7 @@
 package validation;
 
-public class URLNotFoundException extends RuntimeException {
-    public URLNotFoundException(String message) {
+public class FileNotFoundException extends RuntimeException {
+    public FileNotFoundException(String message) {
         super(message);
     }
 }
