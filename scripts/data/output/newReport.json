@@ -1,0 +1,74 @@
+{
+    "files": [
+        "part1.txt",
+        "part2.txt",
+        "part3.txt"
+    ],
+    "totalRequestsCount": 1523,
+    "responceSizeInBytes": {
+        "average": 965,
+        "max": 1074411,
+        "p95": 341
+    },
+    "resources": [
+        {
+            "resource": "/downloads/product_3",
+            "totalRequestCount": 1
+        },
+        {
+            "resource": "/downloads/product_1",
+            "totalRequestCount": 710
+        },
+        {
+            "resource": "/downloads/product_2",
+            "totalRequestCount": 812
+        }
+    ],
+    "responseCodes": [
+        {
+            "code": 304,
+            "description": "Not modified",
+            "totalResponsesCount": 455
+        },
+        {
+            "code": 403,
+            "description": "Access denied",
+            "totalResponsesCount": 6
+        },
+        {
+            "code": 404,
+            "description": "Not found",
+            "totalResponsesCount": 998
+        },
+        {
+            "code": 200,
+            "description": "OK",
+            "totalResponsesCount": 63
+        },
+        {
+            "code": 206,
+            "description": "Partial Content",
+            "totalResponsesCount": 1
+        }
+    ],
+    "requestPerDate": [
+        {
+            "date": "2015-05-01",
+            "weekday": "Friday",
+            "totalRequestCount": 1,
+            "totalRequestPercentage": 0.07
+        },
+        {
+            "date": "2015-05-17",
+            "weekday": "Sunday",
+            "totalRequestCount": 1522,
+            "totalRequestPercentage": 99.93
+        }
+    ],
+    "uniqueProtocols": [
+        "HTTP/1.1",
+        "HTTP/2.1",
+        "HTTP/1.0",
+        "grpc"
+    ]
+}

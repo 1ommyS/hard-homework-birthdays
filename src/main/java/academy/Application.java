@@ -2,6 +2,7 @@ package academy;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -10,13 +11,53 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import domain.InputLogs;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
+import service.FileStorageService;
+import service.LogAnalysis;
+import service.LogProcess;
+import validation.ValidationLogProcess;
+import validation.ValidationParams;
 
-@Command(name = "Application Example", version = "Example 1.0", mixinStandardHelpOptions = true)
+@Command(
+    name = "log-analyzer",
+    version = "hard",
+    mixinStandardHelpOptions = true,
+    exitCodeOnInvalidInput = 2,
+    exitCodeOnExecutionException = 1
+)
 public class Application implements Runnable {
-
     private static final String UNDEFINED_PARAMETER = "undefined";
+    private final LogAnalysis logAnalysis = new LogAnalysis();
+    private final LogProcess logProcess = new LogProcess();
+    private final FileStorageService fileStorageService = new FileStorageService();
+    @CommandLine.Option(
+        names = {"-p", "--path"},
+        required = true,
+        arity = "1..*",
+        description = "Path(s) or glob(s) to local NGINX log files (.txt/.log)."
+    )
+    private String inputPaths;
+    @CommandLine.Option(
+        names = {"--format", "-f"},
+        required = true,
+        description = "Формат вывода: markdown, json")
+    private String format;
+    @CommandLine.Option(
+        names = {"-o", "--output"},
+        required = true,
+        description = "Output report path (.md,.json). Must not exist."
+    )
+    private String output;
+    @CommandLine.Option(
+        names = "--from",
+        description = "Начальная дата в формате ISO8601")
+    private String fromDate;
+    @CommandLine.Option(
+        names = "--to",
+        description = "Конечная дата в формате ISO8601")
+    private String toDate;
 
     public static void main(String[] args) {
         // Логирование входных параметров для проверки работоспособности black-box тестов
@@ -25,11 +66,6 @@ public class Application implements Runnable {
         // Запуск программы
         int exitCode = new CommandLine(new Application()).execute(args);
         System.exit(exitCode);
-    }
-
-    @Override
-    public void run() {
-        // реализуйте логику по парсингу лог-файлов :)
     }
 
     // Note: нужно только для отладки, удалить в случае ненадобности
@@ -55,8 +91,8 @@ public class Application implements Runnable {
                 argsPerParameter.putIfAbsent(currentParameter, new ArrayList<>());
             } else {
                 argsPerParameter
-                        .get(Optional.ofNullable(currentParameter).orElse(UNDEFINED_PARAMETER))
-                        .add(element);
+                    .get(Optional.ofNullable(currentParameter).orElse(UNDEFINED_PARAMETER))
+                    .add(element);
             }
         }
 
@@ -69,12 +105,40 @@ public class Application implements Runnable {
             paths.addAll(argsPerParam.getOrDefault(param, List.of()));
         }
         System.out.printf(
-                "%s: %s%n",
-                description,
-                paths.stream()
-                        .map(it -> it.contains("*")
-                                ? "glob: " + it
-                                : "path: %s, exists: %s".formatted(it, Files.exists(Path.of(it))))
-                        .collect(Collectors.joining(";")));
+            "%s: %s%n",
+            description,
+            paths.stream()
+                .map(it -> it.contains("*")
+                    ? "glob: " + it
+                    : "path: %s, exists: %s".formatted(it, Files.exists(Path.of(it))))
+                .collect(Collectors.joining(";")));
+    }
+
+    @Override
+    public void run() {
+        // реализуйте логику по парсингу лог-файлов :)
+
+        /*Path storage = Paths.get(output).getParent();
+        if (storage == null) {
+            storage = Paths.get(".");
+        }*/
+        Path storage = Paths.get("C:\\Users\\Динар\\IdeaProjects\\hard-homework-birthdays\\scripts\\data\\output");
+        ValidationParams.validateInputParams(inputPaths, format, output);
+        ValidationParams.validateFormatInputFile(".txt", inputPaths);
+        ValidationParams.validateInputPath(inputPaths);
+        ValidationParams.validateOutput(output, format);
+        ValidationParams.validateDate(fromDate, toDate);
+        ValidationParams.ValidateOutputPath(storage.toString(), output);
+
+        List<InputLogs> logs = logProcess.parseLog(inputPaths, fromDate, toDate);
+        logAnalysis.generateJsonReport(inputPaths, logs);
+
+        if (output.endsWith(".json")) {
+            fileStorageService.saveJsonFile(storage, inputPaths, output, logs);
+        } else fileStorageService.saveMarkdownFile(storage, inputPaths, output, logs, fromDate, toDate);
+
+        System.out.println("Анализ завершен. Отчет сохранен в: " + output);
+
     }
 }
+
